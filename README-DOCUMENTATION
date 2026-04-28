@@ -1,0 +1,97 @@
+📦 Digital Marketplace API
+
+Project ini adalah RESTful API menggunakan Laravel yang merupakan pengembangan dari mini project CRUD sebelumnya. Project ini menambahkan fitur Authentication & Authorization menggunakan JWT, Request Validation, Caching, Error Handling, serta Advanced Query (JOIN & Aggregation). Semua endpoint telah diuji menggunakan Postman dengan alur end-to-end.
+
+🚀 Tech Stack
+Laravel
+MySQL
+JWT Authentication
+Laravel Cache
+Eloquent ORM
+Postman
+⚙️ Features
+🔐 Authentication & Authorization
+Register user
+Login user menggunakan JWT
+Middleware untuk proteksi endpoint
+
+Endpoint:
+
+POST /api/auth/register
+POST /api/auth/login
+📦 Products (CRUD)
+Create product
+Get all products
+Update product
+Delete product
+Protected menggunakan JWT middleware
+
+Endpoint protected:
+
+POST /api/products
+PUT /api/products/{id}
+DELETE /api/products/{id}
+🧾 Request Validation
+Validasi input request
+Field wajib, tipe data, dan rule validation
+Response error 400 jika validasi gagal
+⚡ Caching System
+Implementasi caching pada endpoint GET products
+TTL cache 30–60 detik
+Mengurangi query langsung ke database
+
+Endpoint:
+
+GET /api/products
+📊 Advanced Query
+
+Aggregation:
+
+Menampilkan jumlah course per instructor
+GET /api/instructors/course-count
+
+JOIN Multi-Table:
+
+Menggabungkan data users, products, categories, transactions
+GET /api/transactions/detail
+⚠️ Error Handling
+Global error handling
+Response konsisten dalam format JSON
+{
+  "status": "error",
+  "message": "Error message"
+}
+
+Status yang ditangani:
+
+400 Bad Request
+401 Unauthorized
+404 Not Found
+500 Internal Server Error
+🧪 API Testing (Postman)
+
+Seluruh endpoint telah diuji menggunakan Postman dengan alur:
+
+Register user
+Login user (JWT token)
+Create product (auth)
+Get products (cache test)
+Update product
+Delete product
+
+Postman collection disediakan terpisah di folder /postman.
+
+📁 Postman Collection
+/postman/Digital-Marketplace-API.postman_collection.json
+Pastikan http://127.0.0.1:8000 match dengan local host yang sedang berjalan, kemudian pada file siap dijalankan untuk:
+- Register User
+- Login User (Menerima TOKEN)
+- Melihat Semua List Products
+- Memasukkan Product Baru 
+- Mengupdate Product yang telah terdaftar
+- Menghapus Product yang telah terdaftar
+- Mencari Product by ID
+- Melihat Transaksi secara Detail
+- Melihat Ringkasan (Summary) Transaksi
+- Melihat Total Produk oleh Seller/Penjual
+
